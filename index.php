@@ -1,43 +1,55 @@
-<?php
-$name = "";
-$message = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = htmlspecialchars(trim($_POST["student_name"] ?? ""));
-    if ($name != "") {
-        $message = "Welcome, " . $name . "! Your form was submitted successfully.";
-    } else {
-        $message = "Please enter your name.";
-    }
-}
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Course - Student Form</title>
-    <link rel="stylesheet" href="style.css">
+    <title>My First Web Page</title>
 </head>
 <body>
-    <main class="container">
-        <h1>Web Development Course</h1>
-        <p class="intro">Basic student information form using PHP, HTML, CSS and JavaScript.</p>
 
-        <form method="POST" action="">
-            <label for="student_name">Student Name</label>
-            <input type="text" id="student_name" name="student_name"
-                   placeholder="Enter your name" value="<?php echo $name; ?>">
-            <button type="submit">Submit</button>
-        </form>
+    <h1>Welcome to My Web Course</h1>
 
-        <?php if ($message != ""): ?>
-            <p class="message"><?php echo $message; ?></p>
-        <?php endif; ?>
+    <h2>About Me</h2>
+    <p>My name is Muhammad Aitzaz Ahsan. I am a BS Computer Science student.</p>
 
-        <button type="button" class="secondary" onclick="showInfo()">About this project</button>
-        <p id="info"></p>
-    </main>
-    <script src="script.js"></script>
+    <h2>My Subjects</h2>
+    <ul>
+        <li>Web Programming</li>
+        <li>Database Systems</li>
+        <li>Software Engineering</li>
+    </ul>
+
+    <h2>My Weekly Tasks</h2>
+    <ol>
+        <li>Learn HTML</li>
+        <li>Learn PHP</li>
+        <li>Practice Web Development</li>
+    </ol>
+
+    <h2>Useful Link</h2>
+    <a href="https://www.google.com">Visit Google</a>
+
+    <h2>Student Marks</h2>
+    <table border="1">
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+        <tr>
+            <td>Web Programming</td>
+            <td>85</td>
+        </tr>
+        <tr>
+            <td>Database</td>
+            <td>90</td>
+        </tr>
+    </table>
+
+    <h2>HTML Entities</h2>
+    <p>5 &lt; 10</p>
+    <p>10 &gt; 5</p>
+    <p>Tom &amp; Jerry</p>
+    <p>Copyright &copy; 2026</p>
+
 </body>
 </html>
